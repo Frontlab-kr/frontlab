@@ -136,6 +136,14 @@ function trackEmail() {
 	trackEvent('generate_lead', { contact_method: 'email' });
 }
 
+function trackBrochure() {
+	mobileOpen.value = false;
+	trackEvent('brochure_open', {
+		document_name: 'FrontLAB 회사소개서',
+		document_url: '/downloads/frontlab-kim-taewook.pdf',
+	});
+}
+
 onMounted(async () => {
 	reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	await nextTick();
@@ -171,7 +179,16 @@ onBeforeUnmount(() => {
 				<button @click="scrollToId('#services')">서비스</button>
 				<button @click="scrollToId('#about')">소개</button>
 			</nav>
-			<button class="contact-link" @click="scrollToId('#contact')">프로젝트 문의</button>
+			<a
+				class="contact-link"
+				href="/downloads/frontlab-kim-taewook.pdf"
+				target="_blank"
+				rel="noopener"
+				@click="trackBrochure"
+			>
+				<span>회사소개서</span>
+				<span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+			</a>
 			<button
 				class="menu-button"
 				:class="{ 'menu-button--open': mobileOpen }"
@@ -185,7 +202,7 @@ onBeforeUnmount(() => {
 				<button @click="scrollToId('#work')">프로젝트</button>
 				<button @click="scrollToId('#services')">서비스</button>
 				<button @click="scrollToId('#about')">소개</button>
-				<button @click="scrollToId('#contact')">문의</button>
+				<a href="/downloads/frontlab-kim-taewook.pdf" target="_blank" rel="noopener" @click="trackBrochure">회사소개서</a>
 			</div>
 		</header>
 
@@ -204,7 +221,13 @@ onBeforeUnmount(() => {
 								<h1>{{ scenes[currentScene].title }}</h1>
 								<div v-if="scenes[currentScene].final" class="hero-actions">
 									<button class="button button--light" @click="scrollToId('#work')">작업 사례 보기</button>
-									<button class="button button--ghost" @click="scrollToId('#contact')">프로젝트 문의</button>
+									<a
+										class="button button--ghost"
+										href="/downloads/frontlab-kim-taewook.pdf"
+										target="_blank"
+										rel="noopener"
+										@click="trackBrochure"
+									>회사소개서</a>
 								</div>
 							</div>
 						</Transition>

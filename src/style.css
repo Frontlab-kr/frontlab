@@ -113,6 +113,9 @@ a {
 	gap: 12px;
 	align-items: center;
 }
+.contact-link .material-symbols-rounded {
+	font-size: 19px;
+}
 .menu-button,
 .mobile-nav {
 	display: none;
@@ -207,6 +210,10 @@ a {
 	border: 1px solid rgba(255, 255, 255, 0.6);
 	font-size: 16px;
 	transition: 0.25s;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
 }
 .button span {
 	float: right;
@@ -714,7 +721,8 @@ footer button {
 		background: #090909;
 		overflow-y: auto;
 	}
-	.mobile-nav button {
+	.mobile-nav button,
+	.mobile-nav a {
 		font-size: 52px;
 		letter-spacing: -0.06em;
 	}
