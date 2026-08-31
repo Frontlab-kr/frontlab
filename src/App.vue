@@ -140,7 +140,7 @@ function trackBrochure() {
 	mobileOpen.value = false;
 	trackEvent('brochure_open', {
 		document_name: 'FrontLAB 회사소개서',
-		document_url: '/downloads/frontlab-kim-taewook.pdf',
+		document_url: '/downloads/frontlab-company-profile.pdf',
 	});
 }
 
@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
 			</nav>
 			<a
 				class="contact-link"
-				href="/downloads/frontlab-kim-taewook.pdf"
+				href="/downloads/frontlab-company-profile.pdf"
 				target="_blank"
 				rel="noopener"
 				@click="trackBrochure"
@@ -202,7 +202,7 @@ onBeforeUnmount(() => {
 				<button @click="scrollToId('#work')">프로젝트</button>
 				<button @click="scrollToId('#services')">서비스</button>
 				<button @click="scrollToId('#about')">소개</button>
-				<a href="/downloads/frontlab-kim-taewook.pdf" target="_blank" rel="noopener" @click="trackBrochure">회사소개서</a>
+				<a href="/downloads/frontlab-company-profile.pdf" target="_blank" rel="noopener" @click="trackBrochure">회사소개서</a>
 			</div>
 		</header>
 
@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
 									<button class="button button--light" @click="scrollToId('#work')">작업 사례 보기</button>
 									<a
 										class="button button--ghost"
-										href="/downloads/frontlab-kim-taewook.pdf"
+										href="/downloads/frontlab-company-profile.pdf"
 										target="_blank"
 										rel="noopener"
 										@click="trackBrochure"
